@@ -14,3 +14,12 @@ All significant project changes and improvements will be recorded here.
 
 ### Status
 Initial documentation and foundation setup.
+
+## [Unreleased]
+
+### Added – Day 2
+- Added message risk scoring and classification.
+- Added multi-message evidence correlation.
+- Added cross-channel investigation for SMS and Email.
+- Added correlation scores and explanations.
+- Added evidence provenance for domains, phone numbers and URLs.
