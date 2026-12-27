@@ -30,6 +30,21 @@ message = st.text_area(
     height=150,
     placeholder="Paste your message here..."
 )
+st.divider()
+
+st.subheader("Add another message (Optional)")
+
+channel_2 = st.selectbox(
+    "Select second message channel",
+    ["Email", "SMS", "WhatsApp", "Other"],
+    key="channel_2"
+)
+
+message_2 = st.text_area(
+    "Paste another suspicious message",
+    height=150,
+    placeholder="Paste the second message here..."
+)
 
 if st.button("Analyze Message"):
 
@@ -42,35 +57,77 @@ if st.button("Analyze Message"):
             }
         ]
 
+        if message_2.strip():
+            messages.append({
+                "channel": channel_2,
+                "text": message_2
+            })
+
         report = investigate_messages(messages)
 
         st.success("Message analysis completed!")
 
-        result = report["message_results"][0]
-
         st.subheader("Investigation Results")
 
-        st.metric(
-            "Risk Score",
-            f'{result["risk_score"]}/100'
-        )
+        for i, result in enumerate(report["message_results"], start=1):
 
-        st.write("Risk Level:", result["risk_level"])
+            st.divider()
+            st.write(f"### Message {i}")
 
-        st.write("### Why was this risk assigned?")
+            st.metric(
+                "Risk Score",
+                f'{result["risk_score"]}/100'
+            )
 
-        for reason in result["risk_reasons"]:
-            st.write("•", reason)
+            st.write("Risk Level:", result["risk_level"])
 
-        st.write("### Extracted Evidence")
+            st.write("### Why was this risk assigned?")
 
-        evidence = result["evidence"]
+            for reason in result["risk_reasons"]:
+                st.write("•", reason)
 
-        st.write("**URLs:**", evidence["urls"])
-        st.write("**Domains:**", evidence["domains"])
-        st.write("**Phone Numbers:**", evidence["phone_numbers"])
-        st.write("**Suspicious Keywords:**", evidence["suspicious_keywords"])
-        st.write("**Credential Requests:**", evidence["credential_requests"])
+            st.write("### Extracted Evidence")
+
+            evidence = result["evidence"]
+
+            st.write("**URLs:**", evidence["urls"])
+            st.write("**Domains:**", evidence["domains"])
+            st.write("**Phone Numbers:**", evidence["phone_numbers"])
+            st.write("**Suspicious Keywords:**", evidence["suspicious_keywords"])
+            st.write("**Credential Requests:**", evidence["credential_requests"])
+            
+            st.divider()
+
+        st.subheader("Cross-Channel Evidence Correlation")
+
+        related_messages = report["related_messages"]
+
+        if related_messages:
+
+            for pair in related_messages:
+
+                st.success("Related messages detected!")
+
+                st.write(
+                    "Messages:",
+                    pair["message_1"],
+                    "and",
+                    pair["message_2"]
+                )
+
+                st.write("Correlation Score:", pair["correlation_score"], "/100")
+
+                st.write("Channels:", pair["channel_1"], "and", pair["channel_2"])
+
+                st.write("Shared Evidence:", pair["shared_evidence"])
+
+                st.write("Why are they related?")
+
+                for reason in pair["explanation"]:
+                    st.write("•", reason)
+
+        else:
+            st.info("No shared technical indicators were found between the messages.")
 
     else:
         st.warning("Please enter a message before analyzing.")
