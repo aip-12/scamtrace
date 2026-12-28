@@ -147,6 +147,27 @@ The prototype was manually tested using synthetic messages across five scenarios
 
 All five manual test scenarios produced the expected results.
 
+### Automated Testing
+
+SCAMTRACE includes automated unit tests using Python's built-in `unittest` framework.
+
+The test suite currently contains six tests covering:
+
+- URL and domain extraction.
+- Indian mobile phone number extraction.
+- Risk-level classification.
+- Sensitive credential request detection.
+- Correlation of messages sharing the same domain across different channels.
+- Separation of unrelated messages.
+
+**Run automated tests:**
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+**Latest test result:** 6 tests passed successfully.
+
 ## 9. Limitations and Future Scope
 
 SCAMTRACE is an educational prototype and has certain limitations:

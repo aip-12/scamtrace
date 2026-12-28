@@ -58,6 +58,13 @@ Project foundation and initial development setup completed.
 - Updated README with project features, setup instructions, testing results and limitations.
 - Updated development time log.
 
+### Added – Day 5
+- Created an automated test suite using Python's built-in `unittest` framework.
+- Added six unit tests covering evidence extraction, risk classification, credential detection and cross-channel correlation.
+- Verified that messages sharing a domain are correctly correlated.
+- Verified that unrelated messages are not incorrectly linked.
+- All six automated tests passed successfully.
+
 ### Known Limitations
 - Risk scores are heuristic indicators, not probabilities.
 - Phone number extraction currently focuses on Indian mobile number formats.
